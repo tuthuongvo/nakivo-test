@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Articles</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Articles</h1>
+    <a href="/docs">API docs</a>
+  </header>
+
+  <main>
+    <!-- novalidate: let the API validate, so its error messages are shown. -->
+    <form id="form" novalidate>
+      <h2 id="form-title">New article</h2>
+
+      <label for="title">Title</label>
+      <input id="title" name="title" aria-describedby="title-error">
+      <p class="error" id="title-error"></p>
+
+      <label for="author">Author</label>
+      <input id="author" name="author" aria-describedby="author-error">
+      <p class="error" id="author-error"></p>
+
+      <label for="content">Content</label>
+      <textarea id="content" name="content" rows="6" aria-describedby="content-error"></textarea>
+      <p class="error" id="content-error"></p>
+
+      <button type="submit" id="save">Create</button>
+      <button type="button" id="cancel" class="secondary" hidden>Cancel</button>
+    </form>
+
+    <section aria-labelledby="list-title">
+      <h2 id="list-title">All articles</h2>
+      <p id="message" role="status"></p>
+      <ul id="list"></ul>
+    </section>
+  </main>
+
+  <template id="article-template">
+    <li>
+      <h3></h3>
+      <p class="meta"></p>
+      <p class="content"></p>
+      <button type="button" class="edit secondary">Edit</button>
+      <button type="button" class="delete danger">Delete</button>
+    </li>
+  </template>
+</body>
+</html>
